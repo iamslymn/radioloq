@@ -68,7 +68,7 @@ const tr: Content = {
     label: 'Fiyatlar',
     title: 'Fiyatlar ve ödeme',
     sub: 'Ödemeden önce tutarın tamamını görürsünüz.',
-    vat: '§19 UStG (Almanya küçük işletme kanunu) gereği KDV uygulanmamaktadır.',
+    vat: 'Hizmet, § 4 Nr. 14 Buchst. a UStG uyarınca KDV\'den muaftır.',
     note: 'Hekimlik hizmetleri Alman Hekim Ücret Yönetmeliği\'ne (GOÄ) göre faturalandırılır. Hizmetten sonra verilen hizmetleri gösteren bir fatura alırsınız. Önceden yaptığınız ödeme mahsup edilir, faturalandırılamayan tutarlar iade edilir.',
     link: 'Hizmetler ve ödeme hakkında ayrıntılar',
     tiers: [

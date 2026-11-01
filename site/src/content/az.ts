@@ -73,7 +73,7 @@ const az = {
     label: 'Qiymətlər',
     title: 'Qiymətlər və ödəniş',
     sub: 'Məbləğin tamamını ödənişdən əvvəl görürsünüz.',
-    vat: 'Bütün qiymətlərdə §19 UStG (Almaniyanın kiçik müəssisələr haqqında qanunu) əsasında ƏDV tutulmur.',
+    vat: 'Xidmət § 4 Nr. 14 Buchst. a UStG əsasında ƏDV-dən azaddır.',
     note: 'Həkim xidmətləri Almaniya Həkim Haqları Əsasnaməsinə (GOÄ) uyğun hesablanır. Xidmətdən sonra göstərilən xidmətləri əks etdirən hesab alırsınız. Əvvəlcədən etdiyiniz ödəniş çıxılır, hesablana bilməyən məbləğlər geri qaytarılır.',
     link: 'Xidmətlər və ödəniş haqqında ətraflı',
     tiers: [

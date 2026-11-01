@@ -74,7 +74,8 @@ Stripe tarafında **otomatik vergi kapalı** ve **Adaptive Pricing kapalı** kal
   ve beş dildeki karşılığı. Bu ikisi birlikte durur, biri olmadan diğeri tutarsız olur.
 - Buton etiketi `Zahlungspflichtig buchen` ve beş dildeki karşılığı, `§ 312j Abs. 3 BGB`.
 - Cayma hakkından açık feragat metni kalır, `§ 356 Abs. 4 BGB`.
-- KDV gösterilmez, `§ 19 UStG` küçük işletme usulü.
+- KDV gösterilmez. Dayanak `§ 4 Nr. 14 Buchst. a UStG` (hekimlik hizmeti muafiyeti),
+  `§ 19 UStG` değil. Faturada bu muafiyet belirtilir.
 - `§ 5 DDG` gereği Impressum zorunlu.
 - Hukuki sayfa metni **sahibi onaylamadan** yazılmaz veya değiştirilmez.
 
@@ -123,6 +124,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
    `sitemap.xml`, Open Graph etiketleri ve görseli, `apple-touch-icon` (PNG, zemin rengi
    seçilecek) eklenir. `courses.radioloq.com` aynı `index.html`'i kullandığı için o da
    şu an `noindex`.
+7. **luckycloud upload linki** sitede sabit (`shared.ts`), şifresiz ve süresiz, repoda da
+   duruyor. Sahibi 01.11.2026'da şimdilik böyle kalmasına karar verdi. Hedef: ödemeden
+   sonra her hastaya e-postayla kişisel, şifreli ve süreli link, sitedeki sabit link kalkar,
+   eskisi luckycloud'da kapatılır. Sahibi istemeden yapılmaz.
 
 ### Tamamlanan, 21.10.2026
 
@@ -163,10 +168,21 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   içine gömülürse `Permissions-Policy` içindeki `payment=()` kaldırılmalı.
 - Vite 8.3.5'e yükseltildi, `npm audit` temiz. README yazıldı.
 
+### Tamamlanan, 01.11.2026
+
+- KDV dayanağı `§ 19 UStG` yerine `§ 4 Nr. 14 Buchst. a UStG`: ana sayfa `pricing.vat`
+  (beş dil) ve terms § 6.1 (altı sayfa).
+- Privacy'de luckycloud satırındaki "uçtan uca şifreleme" yerine "TLS ile şifreli aktarım",
+  beş dil. Upload linkiyle gelen dosyalar uçtan uca şifreli değil.
+- Terms ve privacy tarihi: 01.11.2026.
+- Bu üç metin `a61fbf3`'ten sonra değişti. Sahibi tabloda da değiştirdiyse import ikisini
+  yan yana gösterir.
+
 ### Doğru olan, bozulmaması gerekenler
 
 - `localStorage` ve `sessionStorage` her yerde `try/catch` içinde okunur ve yazılır.
 
+- Privacy'de luckycloud için uçtan uca şifreleme iddiası yazılmaz.
 - Cayma hakkı konusu kapandı. Modaldaki `chk4` işaret kutusu ve mevcut yapı sahibi
   tarafından onaylı, yeniden eksik olarak açılmaz. `chk4` metni değiştirilmez.
 - Ödeme sadece Stripe. PayPal hiçbir metinde geçmez.

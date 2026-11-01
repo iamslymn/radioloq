@@ -68,7 +68,7 @@ const en: Content = {
     label: 'Pricing',
     title: 'Prices and billing',
     sub: 'You see the full amount before you book.',
-    vat: 'No VAT is charged pursuant to §19 UStG (German small business law).',
+    vat: 'The service is exempt from VAT under § 4 Nr. 14 Buchst. a UStG.',
     note: 'Medical services are billed under the German scale of fees for physicians (GOÄ). After the service you receive an invoice listing what was provided. The amount you already paid is credited, and anything not billable is refunded.',
     link: 'Services and billing in detail',
     tiers: [

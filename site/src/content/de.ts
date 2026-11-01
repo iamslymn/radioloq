@@ -68,7 +68,7 @@ const de: Content = {
     label: 'Preise',
     title: 'Preise und Abrechnung',
     sub: 'Sie sehen den vollständigen Betrag, bevor Sie buchen.',
-    vat: 'Gemäß §19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer berechnet.',
+    vat: 'Die Leistung ist nach § 4 Nr. 14 Buchst. a UStG von der Umsatzsteuer befreit.',
     note: 'Die ärztlichen Leistungen werden nach der Gebührenordnung für Ärzte (GOÄ) abgerechnet. Nach der Leistung erhalten Sie eine Rechnung über die erbrachten Leistungen. Ihre bereits geleistete Zahlung wird angerechnet, nicht berechnungsfähige Beträge werden erstattet.',
     link: 'Leistungen und Abrechnung im Detail',
     tiers: [
