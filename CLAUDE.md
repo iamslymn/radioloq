@@ -121,7 +121,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 6. **Yayından kalanlar:** Open Graph etiketleri ve görseli (sahibinin onayı), `apple-touch-icon`
    (PNG, zemin rengi sahibinde). `noindex` sadece `404.html`, `terms.html` ve `privacy.html`
    (`-de` kopyaları) üzerinde kaldı.
-7. **luckycloud upload linki** sitede sabit (`shared.ts`), şifresiz ve süresiz, repoda da
+7. **BrainG ve privacy, SOR.** BrainG'de yapay zekâ için ziyaretçi kendi Anthropic API anahtarını
+   girer, istek tarayıcıdan doğrudan Anthropic'e gider, anahtar ziyaretçinin tarayıcısında kalır.
+   Radioloq sunucusu veri görmez. Privacy tablosuna Anthropic yazılıp yazılmayacağına sahibi karar verir.
+8. **luckycloud upload linki** sitede sabit (`shared.ts`), şifresiz ve süresiz, repoda da
    duruyor. Sahibi 01.11.2026'da şimdilik böyle kalmasına karar verdi. Hedef: ödemeden
    sonra her hastaya e-postayla kişisel, şifreli ve süreli link, sitedeki sabit link kalkar,
    eskisi luckycloud'da kapatılır. Sahibi istemeden yapılmaz.
@@ -180,6 +183,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - Şifre ekranı kaldırıldı, site herkese açık.
 - `noindex` ana sayfadan ve 15 dil sayfasından kaldırıldı. `robots.txt` (`/design-system` kapalı)
   ve `sitemap.xml` eklendi.
+- BrainG yayında: `public/braing.html`, adres `radioloq.com/braing`. Beyin MR lezyon ayırıcı tanı
+  aracı, tek HTML dosyası, EN/AZ/DE. Kaynağı bu repoda değil, dosya hazır gelir. Metin kuralları
+  dosyaya uygulandı (tire ve düzyazı noktalı virgülü sıfır). `vercel.json` içinde `/braing` için
+  ayrı başlık kuralı var, `microphone=(self)` dikte için. Sitenin geri kalanında mikrofon kapalı kalır.
 
 ### Doğru olan, bozulmaması gerekenler
 
