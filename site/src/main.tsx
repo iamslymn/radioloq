@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/opsz.css'
 import './styles/tokens.css'
 import './styles/base.css'
-import { PasswordGate } from './components/PasswordGate'
 import { detectLang } from './content/detect'
 
 // oxlint-disable-next-line react/only-export-components
@@ -22,7 +21,6 @@ const isDesignSystem = window.location.pathname.replace(/\/$/, '') === '/design-
 void (isDesignSystem ? Promise.resolve() : detectLang()).then(() => {
   const page = <Suspense fallback={null}>{isDesignSystem ? <DesignSystem /> : isCourses ? <Courses /> : <App />}</Suspense>
   createRoot(document.getElementById('root')!).render(
-    // The courses page is open to everyone; the main site stays behind the gate until launch.
-    <StrictMode>{isCourses ? page : <PasswordGate>{page}</PasswordGate>}</StrictMode>,
+    <StrictMode>{page}</StrictMode>,
   )
 })

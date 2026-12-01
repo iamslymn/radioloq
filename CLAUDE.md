@@ -7,9 +7,8 @@ yazılı ve gerekçeli bir değerlendirme alır. Muayene yok, tedavi yok, reçet
 
 Diller: `en`, `tr`, `az`, `de`, `ru`. Beşi eşit önemde, hiçbiri çeviri muamelesi görmez.
 
-**Site henüz yayında değil.** Yayın, iş yapısıyla ilgili açık bir konu çözülene kadar
-beklemede. Bu yüzden fiyat, rezervasyon veya "bana yazın" çağrısı içeren yeni bir
-tanıtım metni eklenmez, yayın tarihi taahhüdü yazılmaz.
+**Site 01.12.2026'dan beri şifresiz ve Google'a açık.** Sahibinin kararı. Hekim reklam
+kuralları geçerli: tanıtım metni objektif kalır, abartı ve duygu satışı yok.
 
 ```
 site/
@@ -25,7 +24,7 @@ site/
 
 TypeScript, Vite, oxlint. Vercel'de yayınlanıyor.
 
-Ana site şifre ekranının (`PasswordGate`) arkasında. `courses.radioloq.com` şifresiz açık.
+Şifre ekranı (`PasswordGate`) 01.12.2026'da kaldırıldı. Geri gerekirse git geçmişinde.
 
 ## Kurallar
 
@@ -119,11 +118,9 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
    `privacy.html`, `-de` sürümlerinin kopyası, ikisi birlikte güncellenir.
    28.10'da eklenen `nav.menu`, `footer.menu`, `cookie.label` anahtarları tabloda yok,
    import onlara dokunmaz.
-6. **Yayın günü yapılacaklar**, yayın kararı verilmeden yapılmaz: `index.html` ve
-   `public/` altındaki 18 HTML sayfasındaki `noindex, nofollow` kaldırılır, `robots.txt`,
-   `sitemap.xml`, Open Graph etiketleri ve görseli, `apple-touch-icon` (PNG, zemin rengi
-   seçilecek) eklenir. `courses.radioloq.com` aynı `index.html`'i kullandığı için o da
-   şu an `noindex`.
+6. **Yayından kalanlar:** Open Graph etiketleri ve görseli (sahibinin onayı), `apple-touch-icon`
+   (PNG, zemin rengi sahibinde). `noindex` sadece `404.html`, `terms.html` ve `privacy.html`
+   (`-de` kopyaları) üzerinde kaldı.
 7. **luckycloud upload linki** sitede sabit (`shared.ts`), şifresiz ve süresiz, repoda da
    duruyor. Sahibi 01.11.2026'da şimdilik böyle kalmasına karar verdi. Hedef: ödemeden
    sonra her hastaya e-postayla kişisel, şifreli ve süreli link, sitedeki sabit link kalkar,
@@ -177,6 +174,12 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - Terms ve privacy tarihi: 01.11.2026.
 - Bu üç metin `a61fbf3`'ten sonra değişti. Sahibi tabloda da değiştirdiyse import ikisini
   yan yana gösterir.
+
+### Tamamlanan, 01.12.2026
+
+- Şifre ekranı kaldırıldı, site herkese açık.
+- `noindex` ana sayfadan ve 15 dil sayfasından kaldırıldı. `robots.txt` (`/design-system` kapalı)
+  ve `sitemap.xml` eklendi.
 
 ### Doğru olan, bozulmaması gerekenler
 
