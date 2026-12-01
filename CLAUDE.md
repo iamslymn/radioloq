@@ -187,6 +187,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   aracı, tek HTML dosyası, EN/AZ/DE. Kaynağı bu repoda değil, dosya hazır gelir. Metin kuralları
   dosyaya uygulandı (tire ve düzyazı noktalı virgülü sıfır). `vercel.json` içinde `/braing` için
   ayrı başlık kuralı var, `microphone=(self)` dikte için. Sitenin geri kalanında mikrofon kapalı kalır.
+- BrainG eski cihazlar: iOS 16.3 ve öncesi Safari regex lookbehind desteklemiyor, sayfa bu yüzden
+  tamamen duruyordu. Artık destek kontrol ediliyor, yoksa eşdeğer regex kullanılıyor. `inset` ve
+  `backdrop-filter` için eski Safari karşılıkları eklendi. Telefonda tanı listesi sayfanın çok altında
+  kaldığı için altta en olası tanıyı gösteren ve listeye götüren bir düğme var.
 
 ### Doğru olan, bozulmaması gerekenler
 

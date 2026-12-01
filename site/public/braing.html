@@ -56,7 +56,7 @@
   ::selection{background:var(--turq-bg);color:var(--turq-deep)}
   header{
     border-bottom:1px solid var(--line);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    position:sticky;top:0;background:var(--header-bg);backdrop-filter:blur(14px);z-index:20;
+    position:sticky;top:0;background:var(--header-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:20;
   }
   .brand{display:flex;align-items:center;gap:13px}
   .logo{width:38px;height:38px;border-radius:11px;flex:0 0 auto;position:relative;
@@ -168,7 +168,7 @@
     padding:15px 17px;margin-bottom:18px;font-size:13px;}
   .summary b{color:var(--ink);font-weight:660}
   .disclaimer{margin-top:22px;font-size:11.5px;color:var(--ink-faint);line-height:1.65;border-top:1px solid var(--line);padding-top:15px}
-  .modal-backdrop{position:fixed;inset:0;background:rgba(20,26,38,.5);backdrop-filter:blur(4px);display:none;
+  .modal-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,26,38,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;
     align-items:flex-start;justify-content:center;padding:40px 18px;z-index:50;overflow-y:auto;}
   .modal-backdrop.on{display:flex}
   .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:660px;width:100%;
@@ -316,7 +316,7 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .toast.err{background:#e0524c;color:#fff}
   kbd{font-family:var(--mono);font-size:10.5px;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--panel-2);color:var(--ink-dim);white-space:nowrap}
-  .pal-back{position:fixed;inset:0;background:rgba(10,14,24,.45);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;z-index:70}
+  .pal-back{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,14,24,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;z-index:70}
   .pal-back.on{display:flex}
   .pal{width:100%;max-width:600px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3);
     overflow:hidden;animation:pop .18s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;max-height:70vh}
@@ -506,6 +506,17 @@
   .brand p{margin-top:5px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media(max-width:560px){ .brand-logo{height:28px} .brand p{font-size:9.5px} }
+  /* mobile: floating shortcut to the ranking */
+  .res-fab{display:none}
+  @media(max-width:880px){
+    .res-fab{display:flex;align-items:center;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;
+      max-width:calc(100% - 32px);padding:11px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--navy),var(--turq));color:#fff;
+      font:500 14px/1.25 var(--sans);box-shadow:0 8px 24px rgba(16,26,48,.28);white-space:nowrap;cursor:pointer;
+      opacity:0;pointer-events:none;-webkit-transform:translate(-50%,12px);transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+    .res-fab b{min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0 6px;font-weight:600}
+    .res-fab.show{opacity:1;pointer-events:auto;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
+    .res-fab[hidden],body.ai-open .res-fab{display:none}
+  }
 </style>
 </head>
 
@@ -591,6 +602,7 @@
   </div>
 </div>
 
+<button type="button" class="res-fab" id="resFab" hidden></button>
 <aside class="ai-panel" id="aiPanel" aria-hidden="true" aria-label="AI assistant">
   <div class="ai-head">
     <div class="ai-head-t"><span class="ai-spark">✦</span><b id="aiTitle">AI assistant</b><span class="ai-badge" id="aiBadge"></span></div>
@@ -635,6 +647,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* regex lookbehind needs Safari 16.4+, older iPhones get a fallback */
+const LB=(()=>{try{return new RegExp('(?<!a)b').test('cb');}catch(e){return false;}})();
 /* ======================= i18n DATA ======================= */
 const UI = {"en": {"title": "BrainG", "subtitle": "MRI lesion analysis · signal pattern → differential", "reset": "Reset", "msbtn": "Assess MS", "col1": "1 · Localization", "col2": "2 · Signal input", "colr": "Differential diagnosis", "gcontrast": "Post-contrast", "gfeatures": "Additional features", "gclinical": "Clinical information (optional)", "clinph": "Free text, a sentence or a paragraph. E.g.: “67-year-old woman, known breast cancer, headache for 3 weeks, no fever.” Age, duration, negation and suspicion are detected automatically. The text never leaves your device.", "disclaimer": "This tool matches the selected signal patterns against a knowledge base and returns a weighted differential diagnosis list. It does not make a diagnosis. Direct image review, localization, morphology and clinical context determine the final decision. Confirmation by a radiologist or clinician is always required.", "empty": "Start with the <b>localization</b>, then mark the signals.<br>The list narrows down and re-ranks with every selection.", "nomatch": "This combination does not strongly match a known pattern.<br>Review the localization, sequences or contrast findings.", "tie": "<b>Not enough data to discriminate.</b> The top {close} diagnoses are nearly tied, restricted diffusion is shared by many lesions. Select a <b>localization</b> above (the strongest discriminator). The list narrows immediately.", "summary1": "Best-matching pattern: <b>{n1}</b>", "summary2": " &nbsp;·&nbsp; followed by {n2}", "clinYes": "Clinical information was included in the scoring.", "clinNo": "Adding clinical information sharpens the ranking.", "nosignal": "no signal selected", "eduClues": "Discriminating imaging features", "eduPit": "Pitfalls", "eduSpec": "Special cases & variants", "eduMim": "Common mimics", "langname": "EN", "gage": "Age group (optional)", "clinYesN": "{n} clinical clues were included in the scoring.", "clinNone": "No usable clues were recognized in the clinical text.", "ciHead": "Clinical clues recognized in the text", "ciNone": "No usable clues recognized. Be more specific, e.g. “known breast cancer”, “no fever”, “sudden right hemiparesis”, “for 3 weeks”.", "ciNeg": "negated, not counted", "ciUnc": "suspected, half weight", "ciFam": "family history, not the patient", "ciFamW": "family history, reduced weight", "ciAuto": "age group set automatically", "ciAgeManual": "manual selection takes priority", "ciYears": "years", "ciSug": "Suggestions from the text, tap to apply", "ciReg": "Localization", "ciFeat": "Feature"}, "az": {"title": "BrainG", "subtitle": "MR lezyon analizi · siqnal modeli → differensial", "reset": "Sıfırla", "msbtn": "MS qiymətləndir", "col1": "1 · Lokalizasiya", "col2": "2 · Siqnal girişi", "colr": "Mümkün diaqnozlar", "gcontrast": "Kontrastdan sonra", "gfeatures": "Əlavə xüsusiyyətlər", "gclinical": "Klinik məlumat (istəyə bağlı)", "clinph": "Sərbəst mətn, cümlə və ya paraqraf. Məs.: ‘67 yaşlı qadın, məlum meme ca, 3 həftədir baş ağrısı, qızdırma yoxdur.’ Alət yaşı, müddəti, inkarı və şübhəni özü tanıyır. Mətn cihazdan çıxmır.", "disclaimer": "Bu alət seçilmiş siqnal modellərini bilik bazası ilə uyğunlaşdıraraq çəkili differensial diaqnoz siyahısı yaradır. Diaqnoz qoymur. Şəkillərin birbaşa qiymətləndirilməsi, lokalizasiya, morfologiya və klinik kontekst son qərarı müəyyən edir. Həmişə radioloq/klinisyen təsdiqi tələb olunur.", "empty": "Əvvəlcə <b>lokalizasiyanı</b> seçin, sonra siqnalları işarələyin.<br>Seçdikcə mümkün diaqnozlar burada daralır və sıralanır.", "nomatch": "Bu kombinasiya məlum bir modellə güclü uyğunlaşmadı.<br>Lokalizasiya, ardıcıllıq və ya kontrast məlumatını yenidən nəzərdən keçirin.", "tie": "<b>Ayırdetmə üçün kifayət qədər məlumat yoxdur.</b> İlk {close} diaqnoz demək olar ki, bərabər xaldadır, məhdud diffuziya bir çox zədədə ortaqdır. Yuxarıdan bir <b>lokalizasiya</b> seçin (ən güclü ayırdedici). Siyahı dərhal daralacaq.", "summary1": "Ən uyğun model: <b>{n1}</b>", "summary2": " &nbsp;·&nbsp; ardınca {n2}", "clinYes": "Klinik məlumat xala daxil edildi.", "clinNo": "Klinik məlumat əlavə etsəniz sıralama kəskinləşəcək.", "nosignal": "siqnal seçimi yoxdur", "eduClues": "Ayırdedici görüntüləmə əlamətləri", "eduPit": "Diqqət / tələlər", "eduSpec": "Xüsusi hallar & variantlar", "eduMim": "Qarışa biləcək diaqnozlar", "langname": "AZ", "gage": "Yaş qrupu (istəyə bağlı)", "clinYesN": "{n} klinik ipucu qiymətləndirməyə daxil edildi.", "clinNone": "Klinik mətndə tanınan ipucu yoxdur.", "ciHead": "Mətndən tanınan klinik ipuçları", "ciNone": "Tanınan klinik ipucu yoxdur. Daha konkret yazın, məs.: ‘məlum meme ca’, ‘qızdırma yoxdur’, ‘qəfil sağ hemiparez’, ‘3 həftədir’.", "ciNeg": "inkar, nəzərə alınmır", "ciUnc": "şübhə, ½ çəki", "ciFam": "ailə anamnezi, xəstəyə aid deyil", "ciFamW": "ailə anamnezi, azaldılmış çəki", "ciAuto": "yaş qrupu avtomatik", "ciAgeManual": "əl ilə seçim üstündür", "ciYears": "yaş", "ciSug": "Mətndən təkliflər, tətbiq etmək üçün toxunun", "ciReg": "Lokalizasiya", "ciFeat": "Xüsusiyyət"}, "de": {"title": "BrainG", "subtitle": "MRT-Läsionsanalyse · Signalmuster → Differential", "reset": "Zurücksetzen", "msbtn": "MS beurteilen", "col1": "1 · Lokalisation", "col2": "2 · Signaleingabe", "colr": "Mögliche Diagnosen", "gcontrast": "Nach Kontrastmittel", "gfeatures": "Zusätzliche Merkmale", "gclinical": "Klinische Angaben (optional)", "clinph": "Freitext, Satz oder Absatz. Z. B.: „67-jährige Patientin, bekanntes Mamma-Ca, seit 3 Wochen Kopfschmerzen, kein Fieber.“ Alter, Dauer, Verneinung und Verdacht werden automatisch erkannt. Der Text verlässt das Gerät nicht.", "disclaimer": "Dieses Tool gleicht ausgewählte Signalmuster mit einer Wissensbasis ab und erstellt eine gewichtete Differentialdiagnoseliste. Es stellt keine Diagnose. Die direkte Bildbeurteilung, Lokalisation, Morphologie und der klinische Kontext bestimmen die endgültige Entscheidung. Eine Bestätigung durch Radiologen/Kliniker ist stets erforderlich.", "empty": "Wählen Sie zuerst die <b>Lokalisation</b>, dann die Signale.<br>Mit jeder Auswahl grenzt sich die Liste hier ein und wird sortiert.", "nomatch": "Diese Kombination stimmt mit keinem bekannten Muster stark überein.<br>Lokalisation, Sequenzen oder Kontrastangaben überprüfen.", "tie": "<b>Unzureichende Daten zur Unterscheidung.</b> Die ersten {close} Diagnosen liegen fast gleichauf, eine Diffusionsrestriktion ist bei vielen Läsionen gemeinsam. Wählen Sie oben eine <b>Lokalisation</b> (stärkstes Unterscheidungsmerkmal). Die Liste grenzt sich sofort ein.", "summary1": "Bestpassendes Muster: <b>{n1}</b>", "summary2": " &nbsp;·&nbsp; gefolgt von {n2}", "clinYes": "Klinische Angaben wurden in die Bewertung einbezogen.", "clinNo": "Mit klinischen Angaben wird die Rangfolge schärfer.", "nosignal": "keine Signalauswahl", "eduClues": "Unterscheidende Bildmerkmale", "eduPit": "Vorsicht / Fallstricke", "eduSpec": "Sonderfälle & Varianten", "eduMim": "Mögliche Verwechslungen", "langname": "DE", "gage": "Altersgruppe (optional)", "clinYesN": "{n} klinische Hinweise wurden in die Bewertung einbezogen.", "clinNone": "Im klinischen Text wurden keine verwertbaren Hinweise erkannt.", "ciHead": "Aus dem Text erkannte klinische Hinweise", "ciNone": "Keine verwertbaren Hinweise erkannt. Konkreter formulieren, z. B. „bekanntes Mamma-Ca“, „kein Fieber“, „plötzliche Hemiparese rechts“, „seit 3 Wochen“.", "ciNeg": "verneint, nicht gewertet", "ciUnc": "Verdacht, halbe Gewichtung", "ciFam": "Familienanamnese, nicht beim Patienten", "ciFamW": "Familienanamnese, reduzierte Gewichtung", "ciAuto": "Altersgruppe automatisch", "ciAgeManual": "manuelle Auswahl hat Vorrang", "ciYears": "Jahre", "ciSug": "Vorschläge aus dem Text, zum Übernehmen antippen", "ciReg": "Lokalisation", "ciFeat": "Merkmal"}};
 
@@ -1088,7 +1102,7 @@ const CLIN = (()=>{
     e:{pml:3,lymphoma_cns:2,abscess:1}},
    {id:'nat',az:'Natalizumab',de:'Natalizumab',en:"Natalizumab",p:['natalizumab','tysabri'],e:{pml:5,ms_plaque:1}},
    {id:'ms',az:'MS / demielinizasiya anamnezi',de:'MS / Demyelinisierung bekannt',en:"Known MS / demyelination",
-    p:['multipl skleroz','multiple sklerose','multiple sclerosis','(?<!\\d ?)\\bms\\b','demyelin','demiyelin','demielin','optikusneurit','optik nevrit','optik norit','optic neurit','lhermitte','internukle'],
+    p:['multipl skleroz','multiple sklerose','multiple sclerosis',(LB?'(?<!\\d ?)\\bms\\b':'(?:^|[^\\d\\s]|[^\\d]\\s)\\bms\\b'),'demyelin','demiyelin','demielin','optikusneurit','optik nevrit','optik norit','optic neurit','lhermitte','internukle'],
     e:{ms_plaque:3,tumefactive:2}},
    {id:'relaps',az:'Relaps-remissiya gedişi',de:'Schubförmiger Verlauf',en:"Relapsing course",
     p:['schubformig','\\bschub','remittier','relaps','\\batak(lar)?\\b','tekrarlayan','rekurrent','rezidivier'],e:{ms_plaque:2}},
@@ -2112,7 +2126,7 @@ const FND={
   con:[['openring',/open[- ]?ring|incomplete ring|offene?r? ring|inkomplett|aciq halqa|natamam halqa|acik halka/],
        ['ring',/\bring|\brim[- ]enhanc|randstandig|halqa|halka/],
        ['nodular',/nodul|heterogen|inhomogen|irregular(ly)? enhanc|unregelmassige? (km|aufnahme|anreicherung)|patchy|fleckig|heterojen/],
-       ['homog',/(?<!in|hetero)homogen/],
+       ['homog',new RegExp(LB?'(?<!in|hetero)homogen':'(?:^|[^a-z])homogen')],
        ['gyriform',/gyriform|gyral enhanc|girusvari|gyral/],
        ['duraltail',/dural[- ]?tail|duraschwanz/]],
   feat:[['masseffect',/edema|oedema|\bodem|mass effect|raumfordernd|midline shift|mittellinienverlager|hecm effekt/],
@@ -2684,7 +2698,25 @@ aiEl('aiSave').addEventListener('click',()=>{
 });
 aiEl('aiDelKey').addEventListener('click',()=>{ try{ localStorage.removeItem('mrlez_ai_key'); }catch(e){} closeModals(); aiRenderChrome(); toast(T4().keyRemoved); });
 
-function render(){ renderCore(); applyExpected(); aiRenderChips(); }
+/* mobile: floating shortcut to the ranking while the inputs fill the screen */
+var FAB_VIS=true;
+function updateFab(){
+  const b=document.getElementById('resFab'); if(!b) return;
+  if(!LAST||!LAST.scored.length){ b.hidden=true; b.classList.remove('show'); return; }
+  const nm=KB_TXT[LANG][LAST.scored[0].k.id].name, n=document.createElement('b');
+  n.textContent=nm; b.textContent=''; b.append('1', n, '\u2193');
+  b.setAttribute('aria-label',UI[LANG].colr+': '+nm);
+  b.hidden=false; b.classList.toggle('show',!FAB_VIS);
+}
+(function(){
+  const r=document.getElementById('results'), b=document.getElementById('resFab'); if(!r||!b) return;
+  const card=r.closest('.card')||r;
+  b.addEventListener('click',()=>{
+    window.scrollTo({top:card.getBoundingClientRect().top+window.pageYOffset-8,behavior:'smooth'});
+  });
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ FAB_VIS=es[0].isIntersecting; b.classList.toggle('show',!FAB_VIS&&!b.hidden); }).observe(card);
+})();
+function render(){ renderCore(); applyExpected(); aiRenderChips(); updateFab(); }
 
 
 function openMethod(){
