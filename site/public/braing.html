@@ -530,7 +530,13 @@
   .qf-out{margin-top:10px;font-size:13px}
   .qf-out p{margin:0 0 6px}
   .qf-out .ai-dim{font-size:12px}
-  @media(max-width:420px){.qf-box{flex-direction:column}.qf-go{padding:11px 18px}}
+  .qf-act{display:flex;gap:8px;flex:none}
+  .qf-mic{flex:none;width:48px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink-dim);cursor:pointer}
+  .qf-mic svg{width:20px;height:20px}
+  .qf-mic:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .qf-mic.off{opacity:.45}
+  .qf-mic.on{color:#fff;background:#e0524c;border-color:#e0524c;animation:aiPulse 1.2s ease-in-out infinite}
+  @media(max-width:420px){.qf-box{flex-direction:column}.qf-mic{height:46px}.qf-go{flex:1;padding:12px 18px}}
   .theme-toggle.lbl{width:auto;padding:0 13px 0 11px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:500}
   .theme-toggle.lbl svg{position:static;width:17px;height:17px}
   .loc small{font-family:var(--sans) !important;font-size:11px !important}
@@ -582,7 +588,10 @@
       <label class="qf-lbl" for="qfIn" id="qfLbl">Describe the finding</label>
       <div class="qf-box">
         <textarea id="qfIn" rows="2"></textarea>
-        <button type="button" class="qf-go" id="qfGo">Fill in</button>
+        <div class="qf-act">
+          <button type="button" class="qf-mic" id="qfMic" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="button" class="qf-go" id="qfGo">Fill in</button>
+        </div>
       </div>
       <div class="qf-out" id="qfOut" aria-live="polite"></div>
     </div>
@@ -2490,7 +2499,8 @@ function aiRenderChrome(){
   aiEl('aiGear').hidden=be==='claude'||AI_IN_ARTIFACT;
   aiEl('aiConnect').hidden=be!=='none'||AI.reason!=='file'; aiEl('aiConnect').textContent=t.setup;
   const st=aiEl('aiStatus'); st.hidden=be!=='none'; st.textContent=AI.reason==='view'?t.stView:AI.reason==='denied'?t.stDenied:t.stFile;
-  const mic=aiEl('aiMic'), sk=aiSpeechKind(); mic.hidden=false; mic.classList.toggle('off',!sk); mic.classList.toggle('on',AI.listening);
+  const mic=aiEl('aiMic'), sk=aiSpeechKind(); mic.hidden=false; mic.classList.toggle('off',!sk); mic.classList.toggle('on',AI.listening&&(AI.dictTarget||'aiIn')==='aiIn');
+  { const qm=document.getElementById('qfMic'); if(qm){ qm.classList.toggle('off',!sk); qm.classList.toggle('on',AI.listening&&AI.dictTarget==='qfIn'); const l=AI.listening&&AI.dictTarget==='qfIn'?t.micOn:!sk?t.micNA:t.mic; qm.title=l; qm.setAttribute('aria-label',l); } }
   mic.title=AI.listening?t.micOn:!sk?t.micNA:sk==='web'?t.micWeb:t.mic; mic.setAttribute('aria-label',mic.title);
   const ab=aiEl('aiBtn'); ab.classList.toggle('on',AI.open); ab.title=t.aiTitle+' (I)'; ab.setAttribute('aria-label',ab.title);
   aiRenderChips();
@@ -2580,6 +2590,7 @@ function fillResultHTML(r,localOnly){
 /* free-text box above the inputs: same hybrid parser as the AI panel, works without a key */
 async function quickFill(){
   const ta=document.getElementById('qfIn'), go=document.getElementById('qfGo'), out=document.getElementById('qfOut');
+  if(AI.listening&&AI.dictTarget==='qfIn'){ if(AI.dict) AI.dict.stop().catch(()=>{}); else if(AI.rec) try{ AI.rec.stop(); }catch(e){} }
   const text=ta.value.trim(); if(!text||go.disabled) return;
   const t=T4(), be=aiBackend(), L=findingsLocal(text);
   let j=null, failed=null;
@@ -2638,10 +2649,12 @@ function aiOpenSetup(){
   aiEl('aiSave').textContent=t.save; aiEl('aiDelKey').textContent=t.removeKey; aiEl('aiDelKey').hidden=!aiKey();
   openModal('aiSetup');
 }
+function dictTa(){ return document.getElementById(AI.dictTarget||'aiIn'); }
+function dictSize(){ if((AI.dictTarget||'aiIn')==='aiIn') aiAutosize(); }
 function aiWireDictation(){
-  const d=AI.dict, ta=()=>aiEl('aiIn');
-  d.onPartial(({text})=>{ const base=AI.dictBase; ta().value=(base+(text?(base&&!/\s$/.test(base)?' ':'')+text:'')); aiAutosize(); });
-  d.onFinal(({text})=>{ let add=text; if(!AI.dictBase) add=add.replace(/^\s+/,''); AI.dictBase+=add; ta().value=AI.dictBase; aiAutosize(); });
+  const d=AI.dict, ta=()=>dictTa();
+  d.onPartial(({text})=>{ const base=AI.dictBase; ta().value=(base+(text?(base&&!/\s$/.test(base)?' ':'')+text:'')); dictSize(); });
+  d.onFinal(({text})=>{ let add=text; if(!AI.dictBase) add=add.replace(/^\s+/,''); AI.dictBase+=add; ta().value=AI.dictBase; dictSize(); });
   d.onState(({state:s,reason})=>{
     AI.listening=s!=='idle'; aiRenderChrome();
     if(s==='idle'&&(reason==='not_granted'||reason==='unavailable')){ AI.dict=null; aiRenderChrome(); }
@@ -2685,22 +2698,25 @@ function aiWebStart(){
     let interim='';
     for(let i=ev.resultIndex;i<ev.results.length;i++){ const tx=ev.results[i][0].transcript; if(ev.results[i].isFinal) finals+=tx+' '; else interim+=tx; }
     const base=AI.dictBase, sep=base&&!/\s$/.test(base)?' ':'';
-    aiEl('aiIn').value=(base+sep+finals+interim).replace(/ {2,}/g,' ').replace(/\s+$/,''); aiAutosize();
+    dictTa().value=(base+sep+finals+interim).replace(/ {2,}/g,' ').replace(/\s+$/,''); dictSize();
   };
   r.onerror=ev=>{ const e=ev&&ev.error; if(e==='not-allowed'||e==='service-not-allowed') toast(t.micDenied,false); else if(e&&e!=='no-speech'&&e!=='aborted') toast(t.micErr,false); };
-  r.onend=()=>{ AI.listening=false; AI.rec=null; AI.dictBase=aiEl('aiIn').value; aiRenderChrome(); };
+  r.onend=()=>{ AI.listening=false; AI.rec=null; AI.dictBase=dictTa().value; aiRenderChrome(); };
   try{ r.start(); AI.listening=true; aiRenderChrome(); if(!AI.webNote){ AI.webNote=true; toast(t.micWebNote); } }
   catch(e){ AI.rec=null; toast(t.micErr,false); }
 }
-function aiMicToggle(){
+function aiMicToggle(target){
   const kind=aiSpeechKind(), t=T4();
   if(!kind){ toast(t.micNA,false); return; }
   if(AI.listening){ if(kind==='claude') AI.dict.stop().catch(()=>{}); else if(AI.rec) try{ AI.rec.stop(); }catch(e){} return; }
-  AI.dictBase=aiEl('aiIn').value;
+  AI.dictTarget=target==='qfIn'?'qfIn':'aiIn';
+  AI.dictBase=dictTa().value;
   if(kind==='claude'){ AI.dict.start().catch(e=>{ if(e&&(e.code==='not_granted'||e.code==='unavailable')){ AI.dict=null; aiRenderChrome(); toast(t.micDenied,false); } }); return; }
   aiWebStart();
 }
-aiEl('aiMic').addEventListener('click',aiMicToggle);
+aiEl('aiMic').addEventListener('click',()=>aiMicToggle('aiIn'));
+document.getElementById('qfMic').addEventListener('click',()=>aiMicToggle('qfIn'));
+document.getElementById('qfIn').addEventListener('input',()=>{ if(AI.dictTarget==='qfIn') AI.dictBase=document.getElementById('qfIn').value; });
 aiEl('aiSave').addEventListener('click',()=>{
   const k=aiEl('aiKey').value.trim(), m=aiEl('aiModel').value.trim()||'claude-sonnet-5-5';
   try{ if(k) localStorage.setItem('mrlez_ai_key',k); localStorage.setItem('mrlez_ai_model',m); }catch(e){}
