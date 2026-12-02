@@ -203,6 +203,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   posterior ödem (PRES ↔ arka sirkülasyon enfarktı) ve serebellopontin köşe için 2 ile 3 ayırıcı soru.
   Cevaplar açık puan farkları olarak "Check" bölümüne eklenir. Ayrıca sulama alanı belirtilmişse
   enfarkta verilen bölge cezası (ör. temporal) artık uygulanmıyor. 40 vakalık test sonucu değişmedi.
+- BrainG görseller: özetin altında ayrışma göstergesi (birinci ile ikinci arasındaki puan farkı,
+  15 ve 35 puan eşikleriyle "close call", "moderate", "clear lead"), her tanı kartında sinyal parmak
+  izi (T1, T2, FLAIR, DWI, ADC, SWI beklentisi, girilen sinyal uyuyorsa yeşil, çelişiyorsa kırmızı)
+  ve kontrast düğmelerinde çizim ikonları. Açık ve koyu temada, telefonda denendi.
 
 ### Doğru olan, bozulmaması gerekenler
 
