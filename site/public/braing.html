@@ -551,6 +551,23 @@
   details.bd[open]{padding-bottom:9px}
   .edu-n{font-family:var(--sans);font-size:11px;font-weight:600;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-2);color:var(--ink-dim);letter-spacing:0}
   .edu{gap:8px}
+  /* example cases: cards in the empty result panel (desktop), buttons under the box (phone) */
+  .exw{margin-top:18px}
+  .exw h4{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--ink)}
+  .exw .exs{margin:0 0 12px;font-size:13px;color:var(--ink-dim)}
+  .exg{display:grid;gap:10px}
+  .exc{display:block;width:100%;text-align:left;font:inherit;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s}
+  .exc:hover,.exc:focus-visible{border-color:var(--turq);outline:none}
+  .exc b{display:block;font-size:14.5px;margin-bottom:3px}
+  .exc q{display:block;font-size:13px;color:var(--ink-dim);line-height:1.45}
+  .exc i{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--turq-deep);background:var(--turq-bg);padding:2px 8px;border-radius:999px}
+  .exchips{display:none}
+  @media(max-width:880px){
+    .exw{display:none}
+    .exchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink-dim)}
+    .exchips[hidden]{display:none}
+    .exchips button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  }
 </style>
 </head>
 
@@ -594,6 +611,7 @@
           <button type="button" class="qf-go" id="qfGo">Fill in</button>
         </div>
       </div>
+      <div class="exchips" id="exChips"></div>
       <div class="qf-out" id="qfOut" aria-live="polite"></div>
     </div>
     <div class="col-title" id="colTitle1">1 · Lokalizasiya</div>
@@ -1541,7 +1559,8 @@ function renderCore(){
   renderInsights(hints);
   syncHash();
   const anySig=Object.keys(state.sig).length, anyOther=state.region||state.age||state.locextra.size||state.contrast.size||state.feat.size||state.clinical.trim();
-  if(!anySig&&!anyOther){ out.innerHTML=(LEARN||focusDx)?learnPanelHtml():`<div class="placeholder">${t.empty}</div>`; LAST=null; prevRank={}; prevPct={}; return; }
+  exChipsRender(!anySig&&!anyOther&&!LEARN&&!focusDx);
+  if(!anySig&&!anyOther){ out.innerHTML=(LEARN||focusDx)?learnPanelHtml():`<div class="placeholder">${t.empty}</div>`+exCardsHtml(); LAST=null; prevRank={}; prevPct={}; return; }
   let scored=KB.map(k=>({k,...scoreEntry(k,hints)})).filter(x=>x.s>0);
   scored.sort((a,b)=>b.s-a.s);
   if(!scored.length){ out.innerHTML=`<div class="placeholder">${t.nomatch}</div>`; LAST=null; prevRank={}; prevPct={}; return; }
@@ -2138,7 +2157,7 @@ const FND={
         ['t2flairmismatch',/mismatch/],
         ['flowvoid',/flow ?void/],
         ['perfusion_high',/(rcbv|cbv|perfusion|perfuziya)[^.;]{0,20}(increas|elevat|high|erhoh|artib|artm)/],
-        ['perfusion_low',/(rcbv|cbv|perfusion|perfuziya)[^.;]{0,20}(low|reduc|not increas|nicht erhoh|kein|artmay|normal)/],
+        ['perfusion_low',/(rcbv|cbv|perfusion|perfuziya)[^.;]{0,20}(low|reduc|not increas|nicht erhoh|kein|niedrig|vermindert|artmay|normal)/],
         ['mrs_tumoral',/cholin[e]?[^.;]{0,15}(peak|increas|elevat|erhoh|art)|cho\/naa/],
         ['mrs_lactate',/lactate|laktat|lipid peak|lipidpeak/],
         ['pulsation',/pulsation/],
@@ -2576,6 +2595,23 @@ function aiApplyFill(o){
     ...SEQ_ORDER.filter(s=>o.sig[s]).map(s=>it('s:'+s+o.sig[s],`${SEQ_TXT[LANG][s].name} ${o.sig[s]}`)),...o.contrast.map(c=>it('c:'+c,CONTRAST_TXT[LANG][c])),...o.feat.map(f=>it('f:'+f,FEATURE_TXT[LANG][f]))].filter(Boolean);
   return {n,items,unmapped:o.unmapped,askContrast:o.askContrast,askAdc:o.askAdc};
 }
+const EXAMPLES={"en": {"title": "Try an example", "sub": "One click writes the sentence into the box and fills the inputs.", "try": "Try:", "items": [{"t": "Acute infarct", "s": "Cortical lesion in the left MCA territory, DWI hyperintense, ADC hypointense, no enhancement", "why": "Clear first choice and ready report text"}, {"t": "Lymphoma or glioblastoma?", "s": "Periventricular lesion with homogeneous enhancement, DWI hyperintense, ADC hypointense", "why": "Close call, the tool asks the next best question"}, {"t": "Tumefactive demyelination", "s": "Large solitary deep white matter lesion with open ring enhancement and mild edema, rCBV low", "why": "Classic trap, glioblastoma comes second"}]}, "de": {"title": "Beispiel ausprobieren", "sub": "Ein Klick schreibt den Satz in das Feld und füllt die Eingaben.", "try": "Beispiele:", "items": [{"t": "Akuter Infarkt", "s": "Kortikale Läsion im Stromgebiet der A. cerebri media links, DWI hyperintens, ADC hypointens, keine KM-Aufnahme", "why": "Klarer erster Rang und fertiger Befundtext"}, {"t": "Lymphom oder Glioblastom?", "s": "Periventrikuläre Läsion mit homogener KM-Aufnahme, DWI hyperintens, ADC hypointens", "why": "Knappe Entscheidung, das Tool stellt die nächste beste Frage"}, {"t": "Tumefaktive Demyelinisierung", "s": "Große solitäre Läsion im tiefen Marklager mit offener ringförmiger KM-Aufnahme und geringem Ödem, rCBV niedrig", "why": "Klassische Falle, das Glioblastom folgt auf Platz zwei"}]}};
+function exData(){ return EXAMPLES[LANG]||EXAMPLES.en; }
+function exCardsHtml(){
+  const e=exData();
+  return `<div class="exw"><h4>${escH(e.title)}</h4><p class="exs">${escH(e.sub)}</p><div class="exg">${e.items.map((x,i)=>`<button type="button" class="exc" data-ex="${i}"><b>${escH(x.t)}</b><q>${escH(x.s)}</q><i>${escH(x.why)}</i></button>`).join('')}</div></div>`;
+}
+function exChipsRender(show){
+  const c=document.getElementById('exChips'); if(!c) return;
+  const e=exData();
+  c.innerHTML=`<span>${escH(e.try)}</span>`+e.items.map((x,i)=>`<button type="button" data-ex="${i}">${escH(x.t)}</button>`).join('');
+  c.hidden=!show;
+}
+function runExample(i){
+  const x=exData().items[+i]; if(!x) return;
+  const ta=document.getElementById('qfIn'); ta.value=x.s; quickFill({local:true}); /* examples stay instant and deterministic */
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-ex]'); if(b) runExample(b.dataset.ex); });
 function fillResultHTML(r,localOnly){
   const t=T4();
   let html='';
@@ -2589,13 +2625,13 @@ function fillResultHTML(r,localOnly){
   return html;
 }
 /* free-text box above the inputs: same hybrid parser as the AI panel, works without a key */
-async function quickFill(){
+async function quickFill(opts){
   const ta=document.getElementById('qfIn'), go=document.getElementById('qfGo'), out=document.getElementById('qfOut');
   if(AI.listening&&AI.dictTarget==='qfIn'){ if(AI.dict) AI.dict.stop().catch(()=>{}); else if(AI.rec) try{ AI.rec.stop(); }catch(e){} }
   const text=ta.value.trim(); if(!text||go.disabled) return;
   const t=T4(), be=aiBackend(), L=findingsLocal(text);
   let j=null, failed=null;
-  if(be!=='none'){
+  if(be!=='none'&&!(opts&&opts.local===true)){
     go.disabled=true; out.innerHTML=`<p class="ai-dim">${escH(t.thinking)}</p>`;
     try{ j=await aiAsk(aiFillPrompt(text,L),{json:true}); }catch(e){ failed=e; }
     go.disabled=false;

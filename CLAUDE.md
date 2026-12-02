@@ -195,6 +195,9 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   puanlanmıyor. Girişlerin üstünde serbest metin kutusu var, AI anahtarı olmadan kural tabanlı
   ayrıştırıcıyla doldurur. Sonuç kartında puan dökümü ve eğitim blokları tıklayınca açılıyor.
   Azerice ve Türkçe sonradan gelen olumsuzluk ("ödem yoxdur", "kanama yok") artık tanınıyor.
+- BrainG örnek vakalar: boş sonuç panelinde 3 örnek kart (masaüstü), telefonda kutunun altında
+  3 düğme. Tıklayınca cümle kutuya yazılır ve sadece kural tabanlı ayrıştırıcıyla doldurulur
+  (AI çağrılmaz, sonuç her seferinde aynı). Bir şey girilince kaybolur, Reset ile geri gelir.
 
 ### Doğru olan, bozulmaması gerekenler
 
