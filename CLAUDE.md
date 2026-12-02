@@ -198,6 +198,11 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - BrainG örnek vakalar: boş sonuç panelinde 3 örnek kart (masaüstü), telefonda kutunun altında
   3 düğme. Tıklayınca cümle kutuya yazılır ve sadece kural tabanlı ayrıştırıcıyla doldurulur
   (AI çağrılmaz, sonuç her seferinde aynı). Bir şey girilince kaybolur, Reset ile geri gelir.
+- BrainG tuzak kontrolü ("Before you settle"): temporomesial lezyon (HSV ↔ PCA enfarktı), halka
+  kontrastlanma (tümör ↔ abse ↔ demiyelinizasyon), periventriküler kontrastlanan lezyon (lenfoma ↔ GBM),
+  posterior ödem (PRES ↔ arka sirkülasyon enfarktı) ve serebellopontin köşe için 2 ile 3 ayırıcı soru.
+  Cevaplar açık puan farkları olarak "Check" bölümüne eklenir. Ayrıca sulama alanı belirtilmişse
+  enfarkta verilen bölge cezası (ör. temporal) artık uygulanmıyor. 40 vakalık test sonucu değişmedi.
 
 ### Doğru olan, bozulmaması gerekenler
 
