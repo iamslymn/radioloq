@@ -210,6 +210,11 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - BrainG serbest metin: aynı terimin tireli, boşluklu ve bitişik yazımı aynı sayılıyor ("extra axial",
   "extra-axial", "extraaxial", "peri ventricular", "sub-cortical"). Eklenenler: parafalcine, CP angle,
   IAC, BG, CSO, WM, lob adı tek başına (frontal, parietal, occipital), "DWI positive", "w/o".
+- BrainG, 02.12.2026: dördüncü örnek vaka (temporomesial lezyon, HSV ↔ PCA enfarktı, tuzak kontrolünü
+  gösterir). Entegrasyon linki: `radioloq.com/braing#q=<bulgu cümlesi>` sayfayı o cümleyle doldurur,
+  `#` sonrası sunucuya gitmez. Kutunun altında veri ve kullanım amacı satırı, AI bağlantısına göre
+  değişir (yerel, kendi anahtarı, claude.ai). Web Speech dikte tarayıcının ses servisini kullanır,
+  satır bunu da söylüyor.
 
 ### Doğru olan, bozulmaması gerekenler
 
