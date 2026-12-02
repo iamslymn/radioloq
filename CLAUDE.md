@@ -215,6 +215,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   `#` sonrası sunucuya gitmez. Kutunun altında veri ve kullanım amacı satırı, AI bağlantısına göre
   değişir (yerel, kendi anahtarı, claude.ai). Web Speech dikte tarayıcının ses servisini kullanır,
   satır bunu da söylüyor.
+- BrainG Train modu (02.12.2026 akşam): üst menüde "Train" düğmesi. Vaka meydan okuması 40 yazılı
+  vakayı kullanır, bulgular sırayla açılır (her ek bulgu 20 puan düşürür), şıklar motorun ilk 4 tanısı.
+  Koleksiyon ekranında 24 tanı 4 grupta, rozetler ve ilerleme. İlerleme sadece tarayıcıda (`braing_train`
+  localStorage, try/catch). Vaka metinleri İngilizce, Almanca arayüzde klinik satırı İngilizce kalıyor.
 
 ### Doğru olan, bozulmaması gerekenler
 
