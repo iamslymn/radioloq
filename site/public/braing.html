@@ -2224,19 +2224,20 @@ window.addEventListener('resize',setHdr); setHdr();
    and an enhancement without a stated pattern is asked, never guessed. */
 const FND={
   region:[ // specific anatomy first; earliest mention wins
-    ['basal',/thalam|talam|basal ?gangl|bazal ?(qanql|gangl)|caudat|kaudat|putamen|pallid|lentiform|capsul[ae]? interna|internal capsule|innere kapsel|daxili kapsul/],
+    ['basal',/thalam|talam|basal ?gangl|\bbg\b|bazal ?(qanql|gangl)|caudat|kaudat|putamen|pallid|lentiform|capsul[ae]? interna|internal capsule|innere kapsel|daxili kapsul/],
     ['temporal',/hippocamp|hipokamp|amygdal|amigdal|mesial temporal|mesiotemporal|temporomesial|medial temporal|mezial temporal|insula\b|inselrinde|\blimbi|cingul|singul/],
     ['sellar',/suprasellar|sellar|\bsella|hypophys|pituitar|hipofiz|pineal|epiphys|(4th|fourth|4\.|iv\.?) ?ventri|4-cu medecik/],
-    ['posterior',/cerebell|kleinhirn(?!bruckenwinkel)|beyincik|serebell|\bpons\b|pontin|brain ?stem|hirnstamm|beyin kotuy|medulla oblongata|mesenceph|midbrain|mittelhirn|vermis|posterior fossa|hintere schadelgrube|arxa kelle cuxur|infratentor/],
-    ['extraaxial',/extra-?axial|ekstra-?aksial|\bdural?\b|duraständig|durastandig|meninge|\bfalx|tentori|convexit|konvexit|cerebellopontine|kleinhirnbruckenwinkel|\bkhbw\b|\bcpa\b|korpu-beyincik/],
+    ['posterior',/cerebell(?!o ?pontine)|kleinhirn(?! ?brucken)|beyincik|serebell|\bpons\b|pontin|brain ?stem|hirnstamm|beyin kotuy|medulla oblongata|mesenceph|midbrain|mittelhirn|vermis|posterior fossa|hintere schadelgrube|arxa kelle cuxur|infratentor/],
+    ['extraaxial',/extra-?axial|ekstra-?aksial|parafalcin|falcine|parasagittal|olfactory groove|sphenoid wing|keilbein|planum sphenoidale|tuberculum sellae|skull base|schadelbasis|\bcp ?angle|cerebello ?pontine|\biac\b|internal auditory|innere[nr]? gehorgang|meatus acusticus|kleinhirn ?brucken ?winkel|\bdural?\b|duraständig|durastandig|meninge|\bfalx|tentori|convexit|konvexit|cerebellopontine|kleinhirnbruckenwinkel|\bkhbw\b|\bcpa\b|korpu-beyincik/],
     ['cisternal',/cistern|zistern|sistern|circle of willis|circulus|willis/],
     ['periventric',/periventric|periventrik|subependym/],
     ['graywhite',/gr[ae]y[- ]?white|mark-?rinden|corticomedullary|kortikomedull|boz-?ag madde/],
   ],
   regionGeneric:[
-    ['deepwhite',/deep white|centrum semiovale|corona radiata|marklager|white matter|weisse substanz|ag madde/],
+    ['deepwhite',/deep white|centrum semiovale|\bcso\b|\bwm\b|corona radiata|marklager|white matter|weisse substanz|ag madde/],
     ['cortical',/subcortical|subkortikal|juxtacortical|juxtakortikal|cortical|cortex|kortikal|kortex|\bgyr(us|al|i)\b/],
     ['cortical',/\b(frontal|parietal|temporal|occipital|oksipital)\w* ?(lobe|lob|pay|lappen)/],
+    ['cortical',/\b(frontal|parietal|occipital|oksipital|frontoparietal|parietooccipital|parieto ?occipital)\b/],
   ],
   extra:{single:/solitar|solitary|\bsingle\b|einzel|\btek\b|tek ocaq/,
          multi:/multip|several|numerous|mehrere|zahlreich|coxsayli|cox sayda|\blesions\b|lasionen|\bherde\b|lezyonlar|ocaqlar/,
@@ -2245,10 +2246,10 @@ const FND={
   side:/\b(left|right|links|rechts|linksseitig|rechtsseitig|sol|sag)\b( side| hemisphere| tarafda| terefde)?/,
   seq:[['dwi',/\bdwi\b|\bdiffusion-?weighted|\btrace\b|\bb ?1000\b/],['adc',/\badc\b/],['t1',/\bt1\b|\bt1w|\bt1-?gew/],
        ['t2',/\bt2\b(?!\*)|\bt2w|\bt2-?gew/],['flair',/\bflair/],['swi',/\bswi\b|\bt2\*|\bgre\b|suszept|susceptib|suseptib/]],
-  val:[['hyper',/hyper|hiper|\bbright|\bhell|parlaq|\bhigh\b|increased|elevated|erhoh|artm/],['hypo',/hypo|\bdark|dunkel|qaranliq|\blow\b|reduced|decreased|erniedrig|vermindert|azal|hipo/],['iso',/\biso/]],
+  val:[['hyper',/hyper|hiper|\bbright|positiv|\bpos\b|\bhell|parlaq|\bhigh\b|increased|elevated|erhoh|artm/],['hypo',/hypo|\bdark|dunkel|qaranliq|\blow\b|reduced|decreased|erniedrig|vermindert|azal|hipo/],['iso',/\biso/]],
   restrict:/restrict|restriktion|diffusionsstorung|diffstorung|mehdudlas|kisitlan|kisitlama/,
   facilitated:/facilitated diffusion|erleichterte diffusion|shine.?through/,
-  neg:/\b(no|not|without|neither|nor|keine?n?|ohne|nicht|negative for|absent)\b/,
+  neg:/\b(no|not|without|neither|nor|keine?n?|ohne|nicht|negative for|absent|w\/o|w\/out)\b/,
   swiBloom:/blooming|microbleed|mikroblutung|hemosiderin|hamosiderin|suszeptibilitatsartefakt|susceptibility artifact|suseptibillik artefakt/,
   enh:/enhanc|kontrastmittelaufnahme|km-?aufnahme|\bkm\b|anreicher|contrast uptake|gadolinium|kontrast ?topla|kontrastlan|contrast-?enhanc|gd uptake|\buptake|kontrastmittelaufnehmend|km-?aufnehmend|anreichernd|kontrast tutan|kontrast tutulumu/,
   noEnh:/\b(no|without|non)[- ]?(contrast )?enhanc|non-?enhancing|keine?n? (km-?)?(aufnahme|anreicherung|enhancement)|ohne (km|kontrast)|nicht anreichernd|kontrast toplanmasi yox|kontrastlanmir|kontrastlanmayan|kontrast tutmayan|kontrast\w*( \w+)? (yox|yok|musahide olunmur|qeyd olunmur|izlenmedi|gorulmedi)/,
@@ -2272,8 +2273,33 @@ const FND={
         ['pulsation',/pulsation/],
         ['caputmedusae',/caput medus/]],
 };
+/* people write the same term with a hyphen, a space or nothing ("extra axial", "T2-hyperintense") */
+function sepFlex(re){
+  const src=re.source; let out='', cls=false;
+  for(let i=0;i<src.length;i++){
+    const c=src[i];
+    if(c==='\\'){ out+=c+(src[i+1]||''); i++; continue; }
+    if(cls){ out+=c; if(c===']') cls=false; continue; }
+    if(c==='['){ cls=true; out+=c; continue; }
+    if((c==='-'||c===' ')&&src[i+1]==='?'){ out+='[- ]?'; i++; continue; }
+    if(c==='-'||c===' '){ out+='[- ]?'; continue; }
+    out+=c;
+  }
+  return new RegExp(out,re.flags);
+}
+(function flexAll(o){ for(const k in o){ const v=o[k];
+  if(v instanceof RegExp){ if(k!=='neg') o[k]=sepFlex(v); }
+  else if(v&&typeof v==='object') flexAll(v); } })(FND);
+/* "peri ventricular", "sub-cortical", "non enhancing": glue split prefixes, keep the index map for the side word */
+function joinPrefixes(f,map){
+  let out='', m=[]; const re=/\b(peri|sub|juxta|extra|intra|infra|supra|para|semi|non|post|pre|cortico|cerebello)[- ](?=[a-z])/g;
+  let last=0, x;
+  while((x=re.exec(f))){ const end=x.index+x[1].length; out+=f.slice(last,end); m.push(...map.slice(last,end)); last=end+1; }
+  out+=f.slice(last); m.push(...map.slice(last));
+  return {f:out,map:m};
+}
 function findingsLocal(text){
-  const src=String(text||''), fd=CLIN.fold(src), f=fd.f;
+  const src=String(text||''), fd0=CLIN.fold(src), fd=joinPrefixes(fd0.f,fd0.map), f=fd.f;
   const out={region:null,locextra:[],sig:{},contrast:[],feat:[],age:null,side:null,enhUnspecified:false,noRestriction:false,askAdc:false};
   const negBefore=(i,w=22)=>FND.neg.test(f.slice(Math.max(0,i-w),i).split(/[.;!?\n]/).pop());
   // Azerbaijani and Turkish put the negation after the noun ("ödem yoxdur", "kanama yok")

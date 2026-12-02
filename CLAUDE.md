@@ -207,6 +207,9 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   15 ve 35 puan eşikleriyle "close call", "moderate", "clear lead"), her tanı kartında sinyal parmak
   izi (T1, T2, FLAIR, DWI, ADC, SWI beklentisi, girilen sinyal uyuyorsa yeşil, çelişiyorsa kırmızı)
   ve kontrast düğmelerinde çizim ikonları. Açık ve koyu temada, telefonda denendi.
+- BrainG serbest metin: aynı terimin tireli, boşluklu ve bitişik yazımı aynı sayılıyor ("extra axial",
+  "extra-axial", "extraaxial", "peri ventricular", "sub-cortical"). Eklenenler: parafalcine, CP angle,
+  IAC, BG, CSO, WM, lob adı tek başına (frontal, parietal, occipital), "DWI positive", "w/o".
 
 ### Doğru olan, bozulmaması gerekenler
 
