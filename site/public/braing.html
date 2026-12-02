@@ -2518,7 +2518,10 @@ async function aiApiStream(input,{signal,onText}){
       headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({model:AI.model,max_tokens:1500,stream:true,messages:msgs})});
   }catch(e){ throw {code:(e&&e.name==='AbortError')?'cancelled':'network'}; }
-  if(!res.ok) throw {code:(res.status===401||res.status===403)?'auth':res.status===429?'rate_limited':'upstream_error',status:res.status};
+  if(!res.ok){
+    let detail=''; try{ const j=await res.json(); detail=(j&&j.error&&(j.error.message||j.error.type))||''; }catch(e){}
+    throw {code:(res.status===401||res.status===403)?'auth':res.status===429?'rate_limited':'upstream_error',status:res.status,detail:String(detail).slice(0,240)};
+  }
   const rd=res.body.getReader(), dec=new TextDecoder(); let buf='',text='';
   try{
     for(;;){
@@ -2547,9 +2550,9 @@ function aiErrText(e){
   if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled') return t.errNotGranted;
   if(c==='rate_limited') return t.errRate;
   if(c==='refused') return t.errRefused;
-  if(c==='auth') return t.errAuth;
+  if(c==='auth') return t.errAuth+(e.detail?` (${e.detail})`:'');
   if(c==='network'||c==='session_expired') return t.errNet;
-  return t.errGeneric;
+  return t.errGeneric+((e&&(e.status||e.detail))?` (${[e.status,e.detail].filter(Boolean).join(': ')})`:(c?` (${c})`:''));
 }
 
 /* ---------- grounding: what the AI sees ---------- */
