@@ -191,6 +191,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   tamamen duruyordu. Artık destek kontrol ediliyor, yoksa eşdeğer regex kullanılıyor. `inset` ve
   `backdrop-filter` için eski Safari karşılıkları eklendi. Telefonda tanı listesi sayfanın çok altında
   kaldığı için altta en olası tanıyı gösteren ve listeye götüren bir düğme var.
+- BrainG sadeleştirme: yaş grubu girişten ve puanlamadan tamamen çıktı, klinik metindeki yaş da
+  puanlanmıyor. Girişlerin üstünde serbest metin kutusu var, AI anahtarı olmadan kural tabanlı
+  ayrıştırıcıyla doldurur. Sonuç kartında puan dökümü ve eğitim blokları tıklayınca açılıyor.
+  Azerice ve Türkçe sonradan gelen olumsuzluk ("ödem yoxdur", "kanama yok") artık tanınıyor.
 
 ### Doğru olan, bozulmaması gerekenler
 
