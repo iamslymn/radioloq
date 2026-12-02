@@ -184,7 +184,7 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - `noindex` ana sayfadan ve 15 dil sayfasından kaldırıldı. `robots.txt` (`/design-system` kapalı)
   ve `sitemap.xml` eklendi.
 - BrainG yayında: `public/braing.html`, adres `radioloq.com/braing`. Beyin MR lezyon ayırıcı tanı
-  aracı, tek HTML dosyası, EN/AZ/DE. Kaynağı bu repoda değil, dosya hazır gelir. Metin kuralları
+  aracı, tek HTML dosyası, EN/DE (AZ metinleri dosyada duruyor, dil seçeneği şimdilik gizli). Kaynağı bu repoda değil, dosya hazır gelir. Metin kuralları
   dosyaya uygulandı (tire ve düzyazı noktalı virgülü sıfır). `vercel.json` içinde `/braing` için
   ayrı başlık kuralı var, `microphone=(self)` dikte için. Sitenin geri kalanında mikrofon kapalı kalır.
 - BrainG eski cihazlar: iOS 16.3 ve öncesi Safari regex lookbehind desteklemiyor, sayfa bu yüzden

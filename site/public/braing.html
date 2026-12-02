@@ -80,6 +80,7 @@
   html[data-theme="dark"] .theme-toggle #iconMoon{opacity:1;transform:rotate(0deg) scale(1)}
   .lang-switch{display:flex;border:1px solid var(--line);border-radius:var(--radius-pill);overflow:hidden;background:var(--panel);box-shadow:var(--shadow-soft)}
   .lang-opt{font:inherit;font-size:12px;font-weight:650;padding:8px 13px;border:none;background:transparent;color:var(--ink-faint);cursor:pointer;transition:.15s}
+  .lang-opt[hidden]{display:none}
   .lang-opt.on{background:linear-gradient(135deg,var(--navy),var(--turq));color:#fff}
   .reset{font:inherit;font-size:13px;font-weight:550;color:var(--ink-dim);background:var(--panel);border:1px solid var(--line);
     padding:9px 18px;border-radius:var(--radius-pill);cursor:pointer;transition:.18s ease;box-shadow:var(--shadow-soft);}
@@ -574,7 +575,7 @@
     </button>
     <div class="lang-switch">
       <button class="lang-opt" id="langEN" data-lang="en">EN</button>
-      <button class="lang-opt" id="langAZ" data-lang="az">AZ</button>
+      <button class="lang-opt" id="langAZ" data-lang="az" hidden>AZ</button>
       <button class="lang-opt" id="langDE" data-lang="de">DE</button>
     </div>
     <button class="reset" id="reset">Reset</button>
@@ -723,7 +724,7 @@ const KB_ORDER = ["infarct_acute", "infarct_chronic", "gbm", "abscess", "metasta
 
 
 let LANG = 'en';
-try{ const saved=localStorage.getItem('mrlez_lang'); if(saved==='en'||saved==='az'||saved==='de')LANG=saved; }catch(e){}
+try{ const saved=localStorage.getItem('mrlez_lang'); if(saved==='en'||saved==='de')LANG=saved; /* AZ is hidden for now */ }catch(e){}
 
 /* ======================= UX layer: i18n ======================= */
 const UI2={
@@ -1869,7 +1870,7 @@ function palItems(){
   add('act','◐',t2.actTheme,'T','dark theme',()=>runAct('theme'));
   add('act','⌨',t2.actHelp,'?','keyboard shortcuts help',()=>runAct('help'));
   add('act','↺',t2.actReset,'','reset clear',()=>runAct('reset'));
-  [['en','English'],['az','Azərbaycan'],['de','Deutsch']].forEach(([l,n])=>add('act','A',`${t2.actLang}: ${n}`,l.toUpperCase(),'language sprache dil',()=>runAct('lang-'+l),LANG===l));
+  [['en','English'],['de','Deutsch']].forEach(([l,n])=>add('act','A',`${t2.actLang}: ${n}`,l.toUpperCase(),'language sprache dil',()=>runAct('lang-'+l),LANG===l));
   KB_ORDER.forEach(id=>add('dx','Dx',KB_TXT[LANG][id].name,KB_TXT[LANG][id].sub,ALL(l=>KB_TXT[l][id].name+' '+KB_TXT[l][id].sub)+' '+id,()=>openDx(id)));
   REGION_ORDER.forEach(id=>add('in','📍',REGION_TXT[LANG][id].name,t.ciReg,ALL(l=>REGION_TXT[l][id].name+' '+REGION_TXT[l][id].sub),IN(()=>{state.region=state.region===id?null:id;}),state.region===id));
   LOCEXTRA_ORDER.forEach(id=>add('in','📍',LOCEXTRA_TXT[LANG][id],t.ciReg,ALL(l=>LOCEXTRA_TXT[l][id]),IN(()=>toggleSet(state.locextra,id)),state.locextra.has(id)));
