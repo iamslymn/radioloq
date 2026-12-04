@@ -2452,7 +2452,7 @@ const FND={
          multi:/multip|several|numerous|mehrere|zahlreich|coxsayli|cox sayda|\blesions\b|lasionen|\bherde\b|lezyonlar|ocaqlar/,
          bilat:/bilateral|both sides|beidseit|ikiterefli|her iki/,
          vascterr:/territor|stromgebiet|hovzes|vascular distribution|gefassterritor/},
-  side:/\b(left|right|links|rechts|linksseitig|rechtsseitig|sol|sag)\b( side| hemisphere| tarafda| terefde)?/,
+  side:/\b(left|right|links|rechts|linksseitig|rechtsseitig|linke[nmrs]?|rechte[nmrs]?|sol|sag)\b( side| hemisphere| tarafda| terefde)?/,
   seq:[['dwi',/\bdwi\b|\bdiffusion-?weighted|\btrace\b|\bb ?1000\b/],['adc',/\badc\b/],['t1',/\bt1\b|\bt1w|\bt1-?gew/],
        ['t2',/\bt2\b(?!\*)|\bt2w|\bt2-?gew/],['flair',/\bflair/],['swi',/\bswi\b|\bt2\*|\bgre\b|suszept|susceptib|suseptib/]],
   val:[['hyper',/hyper|hiper|\bbright|positiv|\bpos\b|\bhell|parlaq|\bhigh\b|increased|elevated|erhoh|artm/],['hypo',/hypo|\bdark|dunkel|qaranliq|\blow\b|reduced|decreased|erniedrig|vermindert|azal|hipo/],['iso',/\biso/]],
@@ -2507,8 +2507,22 @@ function joinPrefixes(f,map){
   out+=f.slice(last); m.push(...map.slice(last));
   return {f:out,map:m};
 }
+/* dictation writes sequences the way they sound: "T 2", "T zwei", "D W I", "flare", "K M" */
+const SPOKEN=[[/\bt[ .]?(?:2|zwei|two)\b/g,'t2'],[/\bt[ .]?(?:1|eins|one)\b/g,'t1'],[/\bd\.? ?w\.? ?i\b\.?/g,'dwi'],[/\ba\.? ?d\.? ?c\b\.?/g,'adc'],
+  [/\bs\.? ?w\.? ?i\b\.?/g,'swi'],[/\bk\.? ?m\b\.?/g,'km'],[/\b(?:flare|fleer|flaer)\b/g,'flair'],[/\bt[ .]?(?:2|zwei|two) ?(?:stern|star|sternchen)\b/g,'t2*']];
+function spokenNorm(f,map){
+  for(const [re,rep] of SPOKEN){
+    let out='', m=[], last=0, x; re.lastIndex=0;
+    while((x=re.exec(f))){ if(!x[0].length){ re.lastIndex++; continue; }
+      out+=f.slice(last,x.index); m.push(...map.slice(last,x.index));
+      out+=rep; for(let i=0;i<rep.length;i++) m.push(map[x.index+Math.min(i,x[0].length-1)]);
+      last=x.index+x[0].length; }
+    out+=f.slice(last); m.push(...map.slice(last)); f=out; map=m;
+  }
+  return {f,map};
+}
 function findingsLocal(text){
-  const src=String(text||''), fd0=CLIN.fold(src), fd=joinPrefixes(fd0.f,fd0.map), f=fd.f;
+  const src=String(text||''), fd0=CLIN.fold(src), fd1=joinPrefixes(fd0.f,fd0.map), fd=spokenNorm(fd1.f,fd1.map), f=fd.f;
   const out={region:null,locextra:[],sig:{},contrast:[],feat:[],age:null,side:null,enhUnspecified:false,noRestriction:false,askAdc:false};
   const negBefore=(i,w=22)=>FND.neg.test(f.slice(Math.max(0,i-w),i).split(/[.;!?\n]/).pop());
   // Azerbaijani and Turkish put the negation after the noun ("ödem yoxdur", "kanama yok")
