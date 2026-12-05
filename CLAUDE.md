@@ -222,6 +222,10 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
 - BrainG dikte yazımları (04.12.2026): ses tanımanın yazdığı biçimler de okunuyor: "T 2", "T zwei",
   "T two", "T eins", "T zwei Stern", "D W I", "D.W.I.", "A D C", "K M", "flare" (FLAIR). Almanca
   "linken/rechten" taraf olarak tanınıyor. Gerçek sesle değil, dikte benzeri metinlerle test edildi.
+- BrainG, 05.12.2026: tuzak kontrolündeki "Unknown" artık gerçek bir cevap. Seçilince işaretlenir, soru
+  tamamlandı görünür, altında "sıralama değişmedi" notu çıkar, puan değişmez. Seçili düğmeye ikinci tık
+  cevabı kaldırır. Learn: Train ekranındayken basılınca ana ekrana döner. Bulgu girilmişken basılınca
+  öndeki tanıya odaklanır, beklenen bulgular solda işaretlenir.
 
 ### Doğru olan, bozulmaması gerekenler
 
