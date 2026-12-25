@@ -851,7 +851,7 @@ const LOCEXTRA_TXT = {"en": {"single": "Solitary lesion", "multi": "Multiple", "
 
 const LOCEXTRA_ORDER = ["single", "multi", "bilat", "vascterr"];
 
-const SEQ_TXT = {"en": {"dwi": {"name": "DWI", "sub": "diffusion-weighted"}, "adc": {"name": "ADC", "sub": "apparent diffusion coefficient"}, "t1": {"name": "T1", "sub": "pre-contrast"}, "t2": {"name": "T2", "sub": "T2-weighted"}, "flair": {"name": "FLAIR", "sub": "fluid-attenuated"}, "swi": {"name": "SWI / T2*", "sub": "susceptibility"}}, "az": {"dwi": {"name": "DWI", "sub": "diffuziya-çəkili"}, "adc": {"name": "ADC", "sub": "aparent diffuziya əmsalı"}, "t1": {"name": "T1", "sub": "kontrastdan əvvəl"}, "t2": {"name": "T2", "sub": "T2-çəkili"}, "flair": {"name": "FLAIR", "sub": "maye-basılmış"}, "swi": {"name": "SWI / T2*", "sub": "həssaslıq"}}, "de": {"dwi": {"name": "DWI", "sub": "diffusionsgewichtet"}, "adc": {"name": "ADC", "sub": "apparenter Diffusionskoeffizient"}, "t1": {"name": "T1", "sub": "vor Kontrastmittel"}, "t2": {"name": "T2", "sub": "T2-gewichtet"}, "flair": {"name": "FLAIR", "sub": "flüssigkeitsattenuiert"}, "swi": {"name": "SWI / T2*", "sub": "Suszeptibilität"}}};
+const SEQ_TXT = {"en": {"dwi": {"name": "DWI", "sub": "diffusion-weighted"}, "adc": {"name": "ADC", "sub": "apparent diffusion coefficient"}, "t1": {"name": "T1", "sub": "pre-contrast"}, "t2": {"name": "T2", "sub": "T2-weighted"}, "flair": {"name": "FLAIR", "sub": "fluid-attenuated"}, "swi": {"name": "SWI / T2*", "sub": "susceptibility, hypo = blood or calcium"}}, "az": {"dwi": {"name": "DWI", "sub": "diffuziya-çəkili"}, "adc": {"name": "ADC", "sub": "aparent diffuziya əmsalı"}, "t1": {"name": "T1", "sub": "kontrastdan əvvəl"}, "t2": {"name": "T2", "sub": "T2-çəkili"}, "flair": {"name": "FLAIR", "sub": "maye-basılmış"}, "swi": {"name": "SWI / T2*", "sub": "həssaslıq, hipo = qan və ya kalsium"}}, "de": {"dwi": {"name": "DWI", "sub": "diffusionsgewichtet"}, "adc": {"name": "ADC", "sub": "apparenter Diffusionskoeffizient"}, "t1": {"name": "T1", "sub": "vor Kontrastmittel"}, "t2": {"name": "T2", "sub": "T2-gewichtet"}, "flair": {"name": "FLAIR", "sub": "flüssigkeitsattenuiert"}, "swi": {"name": "SWI / T2*", "sub": "Suszeptibilität, hypo = Blut oder Kalk"}}};
 
 const SEQ_ORDER = ["dwi", "adc", "t1", "t2", "flair", "swi"];
 
@@ -956,8 +956,8 @@ const KB=[
   antifeat:{caputmedusae:2,csf_cleft:2}},
  {id:"metastasis",
   sig:{t1:"hypo",t2:"hyper",flair:"hyper"},
-  loc:{graywhite:4,cortical:2,posterior:2,basal:1,temporal:0},
-  feat:{cystnodule:1,multiple:3,graywhite:3,masseffect:2,hemorrhage:1},
+  loc:{graywhite:4,cortical:2,posterior:2,basal:1,deepwhite:0,temporal:0},
+  feat:{cystnodule:1,multiple:3,graywhite:3,masseffect:2,hemorrhage:2},
   antifeat:{caputmedusae:2,csf_cleft:2,vascular:2,limbic:1},
   contrast:{duraltail:-2,ring:2,nodular:2,homog:1,none:-2},},
  {id:"tumefactive",
@@ -1034,7 +1034,7 @@ const KB=[
   loc:{deepwhite:4,cortical:-1,periventric:-1,extraaxial:-3},
   feat:{multiple:2},
   antifeat:{cystnodule:3,flowvoid:2,masseffect:2,csf_cleft:1},
-  contrast:{none:2,ring:-1,duraltail:-2}},
+  contrast:{none:2,homog:-2,ring:-1,duraltail:-2}},
  {id:"neurocysticercosis",
   sig:{t2:"hyper",flair:"hyper",t1:"hypo",dwi:"iso"},
   loc:{cortical:2,graywhite:2,basal:1,extraaxial:-2},
@@ -1267,7 +1267,7 @@ const CLIN = (()=>{
     p:['worst headache','gok gurultusu','ildirim','thunderclap','donnerschlag','vernichtungskopfschmerz','(hayatimin|heyatimin|omrumun) en (siddetli|kotu|guclu)','en siddetli bas agri','subarach','subaraknoid','subaraxnoid','\\bsab\\b','\\bsah\\b'],
     e:{aneurysm:4,avm:1}},
    {id:'aneur',az:'Anevrizma / ADPKD',de:'Aneurysma / ADPKD',en:"Aneurysm / ADPKD",p:['anevrizm','aneurysm','zystennieren','polikistik bobrek','polycystic kidney','\\badpkd'],e:{aneurysm:2},fam:true},
-   {id:'bleed',az:'Qanaxma',de:'Blutung',en:"Hemorrhage",p:['\\bbleed','blutung','\\bkanama','qanaxma','hamorrhag','hemorrhag','\\bicb\\b','hematom'],e:{avm:2,cavernoma:2,metastasis:1,aneurysm:1}},
+   {id:'bleed',az:'Qanaxma',de:'Blutung',en:"Hemorrhage",p:['\\bbleed','blutung','eingeblut','\\bkanama','qanaxma','hamorrhag','hemorrhag','\\bicb\\b','hematom'],e:{avm:2,cavernoma:2,metastasis:1,aneurysm:1}},
    {id:'hht',az:'HHT (Osler)',de:'HHT (Morbus Osler)',en:"HHT (Osler)",p:['epistaxis','nosebleed','\\bhht\\b','osler','rendu','nasenbluten','epistaks','burun kanama'],e:{avm:3},fam:true},
    {id:'icp',az:'Kəllədaxili təzyiq artımı',de:'Hirndruckzeichen',en:"Raised intracranial pressure",
     p:['papill?o?edema','morning vomiting','\\braised icp','intracranial (pressure|hypertension)','papillenodem','stauungspapille','papil ?odem','nuchternerbrechen','sabah kusma','morgendliches erbrechen','kafa ici basin','hirndruck'],
@@ -1461,6 +1461,9 @@ function conVal(k,c){
   const none=C.none>0?C.none:0, v=Math.round((pos-none)*0.75*10)/10;
   return v||null;
 }
+const BLOOD_TXT={en:{blood:'blood products',met:'Hemorrhagic metastasis: melanoma, renal cell, choriocarcinoma, thyroid, lung, breast'},
+  de:{blood:'Blutabbauprodukte',met:'Eingeblutete Metastase: Melanom, Nierenzellkarzinom, Chorionkarzinom, Schilddrüse, Lunge, Mamma'},
+  az:{blood:'qan məhsulları',met:'Hemorragik metastaz: melanoma, böyrək hüceyrəli, xoriokarsinoma, qalxanabənzər vəzi, ağciyər, süd vəzi'}};
 function scoreEntry(k,hints,st){
   st=st||state;
   const P={loc:0,age:0,pat:0,sig:0,con:0,feat:0,clin:0};
@@ -1477,12 +1480,16 @@ function scoreEntry(k,hints,st){
   if(st.locextra.has("multi")){ if(k.feat&&k.feat.multiple!=null)P.pat+=2; if(k.id==="infarct_acute"||k.id==="cavernoma")P.pat-=1; }
   if(st.locextra.has("single")){ if(k.id==="metastasis")P.pat-=1; }
   if(st.locextra.has("bilat")){ if(["encephalitis","metastasis","ms_plaque","tumefactive"].includes(k.id))P.pat+=1; }
+  const blood=st.feat.has('hemorrhage')||st.sig.swi==='hypo', bleeds=!!(k.feat&&k.feat.hemorrhage>=1), bl=(BLOOD_TXT[LANG]||BLOOD_TXT.en);
   for(const seq in k.sig){
     const want=k.sig[seq],got=st.sig[seq];
     if(!got)continue;
     if(got===want){P.sig+=3;hits.push(`${seq.toUpperCase()} ${got}`);}
+    else if(blood&&bleeds&&seq==='t1'&&got==='hyper'){hits.push(`T1 hyper (${bl.blood})`);}
     else{P.sig-=2;misses.push(`${seq.toUpperCase()} ${got}≠${want}`);}
   }
+  if(blood&&bleeds&&st.sig.swi==='hypo'&&!(k.sig&&k.sig.swi)){P.sig+=1;hits.push(`SWI hypo (${bl.blood})`);}
+  if(blood&&k.id==='metastasis') hits.push(`🩸 ${bl.met}`);
   st.contrast.forEach(c=>{ const v=conVal(k,c); if(v!=null)P.con+=v; });
   st.feat.forEach(f=>{ if(k.feat&&k.feat[f]!=null)P.feat+=k.feat[f]; });
   if(k.antifeat){ st.feat.forEach(f=>{ if(k.antifeat[f]!=null){P.feat-=k.antifeat[f];misses.push(`✗ ${FEATURE_TXT[LANG][f]||f}`);} }); }
@@ -2475,7 +2482,7 @@ const FND={
        ['gyriform',/gyriform|gyral enhanc|girusvari|gyral/],
        ['duraltail',/dural[- ]?tail|duraschwanz/]],
   feat:[['masseffect',/edema|oedema|\bodem|mass effect|raumfordernd|midline shift|mittellinienverlager|hecm effekt/],
-        ['hemorrhage',/hemorrhag|haemorrhag|\bbleed|blutung|hamorrhag|qanaxma|kanama/],
+        ['hemorrhage',/hemorrhag|haemorrhag|\bbleed|blutung|eingeblut|einblut|hamorrhag|qanaxma|kanama/],
         ['calcif',/calcif|verkalk|kalsifik|kalzif/],
         ['cystnodule',/mural nodule|wandstandige[mn]? knoten|cyst(ic)? (lesion )?with (an )?(enhancing )?nodule|zyste mit .{0,20}knoten|kista.{0,20}duyun|duyunlu kista/],
         ['csf_cleft',/csf cleft|liquorspalt|likvor yarig/],

@@ -226,6 +226,12 @@ kaydedilir, "sonra dönerim" denmez. Grep yaparken `LC_ALL=C.UTF-8` kullan, yoks
   tamamlandı görünür, altında "sıralama değişmedi" notu çıkar, puan değişmez. Seçili düğmeye ikinci tık
   cevabı kaldırır. Learn: Train ekranındayken basılınca ana ekrana döner. Bulgu girilmişken basılınca
   öndeki tanıya odaklanır, beklenen bulgular solda işaretlenir.
+- BrainG, 25.12.2026, kan ürünleri: SWI hipo (blooming) veya "hemorrhage" seçiliyse, kanayabilen
+  tanılarda (KB'de `hemorrhage>=1`) T1 hiper ceza almaz (methemoglobin), SWI hipo +1 puan alır.
+  Bu durumda metastaz kartında eingeblutete Metastase satırı çıkar (melanom, NHK, koryokarsinom,
+  tiroid, akciğer, meme). Metastaz: derin beyaz cevherde ceza yok (0), kanama ağırlığı 2. PML'de homojen
+  kontrastlanma -2. Ayrıştırıcı "eingeblutet" kelimesini tanıyor. SWI alt yazısı "hypo = blood or
+  calcium". 40 vakalık sonuç değişmedi (32/40, 38/40). Ayrı bir "hemorajik metastaz" tanısı eklenmedi.
 
 ### Doğru olan, bozulmaması gerekenler
 
